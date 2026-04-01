@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Luluk Alfikah ❤️</title>
+    <style>
+        /* --- CSS ASLI --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #050005; 
+            font-family: 'Segoe UI', 'Roboto', 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        canvas {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            filter: blur(0.5px);
+        }
+
+        #main-stage {
+            z-index: 10;
+            position: relative;
+            width: 90%;
+            max-width: 700px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .text-sequence {
+            position: absolute;
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin: 0;
+            color: #fff;
+            text-shadow: 0 0 7px #fff, 0 0 10px #ff00de, 0 0 21px #ff00de, 0 0 42px #ff00de, 0 0 82px #ff00de;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            visibility: hidden;
+        }
+
+        .text-sequence.show {
+            opacity: 1;
+            transform: scale(1);
+            visibility: visible;
+        }
+
+        #text-heart { font-size: 6rem; }
+
+        #final-card {
+            background: rgba(20, 0, 20, 0.7); 
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 0, 222, 0.5);
+            box-shadow: 0 0 20px rgba(255, 0, 222, 0.4), inset 0 0 15px rgba(255, 0, 222, 0.2);
+            text-align: center;
+            width: 100%; 
+            max-width: 550px; 
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+            display: none;
+            cursor: pointer; 
+        }
+
+        #final-card.show { opacity: 1; transform: translateY(0); }
+
+        .profile-pic {
+            width: 200px; height: 200px; 
+            border-radius: 50%;
+            border: 4px solid #ff00de; 
+            margin-bottom: 30px; 
+            object-fit: cover;
+            box-shadow: 0 0 25px #ff00de; 
+        }
+
+        #final-card h1 { font-size: 2.2rem; margin-top: 0; color: #fff; text-shadow: 0 0 10px #ff00de; }
+        #final-card p { font-size: 1.2rem; line-height: 1.6; color: #ddd; }
+        .neon-heart { color: #ff0055; text-shadow: 0 0 10px #ff0055; }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 0, 222, 0.4);
+            box-shadow: 0 0 10px rgba(255, 0, 222, 0.5);
+            overflow: hidden;
+            z-index: 5;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        .bubble img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- EFEK SLIDER DENGAN GRADASI & FLOATING HEARTS --- */
+        #slider-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(-45deg, #050005, #1a001a, #050005, #2d001e);
+            background-size: 400% 400%;
+            animation: gradientAnim 10s ease infinite;
+            z-index: 1000;
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        @keyframes gradientAnim {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-hearts {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .floating-hearts span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ff00de"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') no-repeat;
+            background-size: contain;
+            bottom: -50px;
+            opacity: 0.6;
+            animation: moveHearts 10s linear infinite;
+        }
+
+        @keyframes moveHearts {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .floating-hearts span:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; }
+        .floating-hearts span:nth-child(2) { left: 25%; animation-duration: 12s; animation-delay: 2s; }
+        .floating-hearts span:nth-child(3) { left: 45%; animation-duration: 10s; animation-delay: 4s; }
+        .floating-hearts span:nth-child(4) { left: 65%; animation-duration: 15s; animation-delay: 1s; }
+        .floating-hearts span:nth-child(5) { left: 85%; animation-duration: 11s; animation-delay: 5s; }
+        .floating-hearts span:nth-child(6) { left: 15%; animation-duration: 9s; animation-delay: 3s; }
+
+        /* --- BAGIAN YANG DIUBAH KE 9:16 --- */
+        .slide {
+            position: absolute;
+            width: auto;
+            height: 80%; /* Mengambil 80% dari tinggi layar */
+            aspect-ratio: 9 / 16; /* Menentukan rasio 9:16 */
+            object-fit: cover; /* Foto tetap proporsional tanpa gepeng */
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+            pointer-events: none;
+            border: 2px solid rgba(255, 0, 222, 0.2);
+            border-radius: 15px;
+            box-shadow: 0 0 40px rgba(255, 0, 222, 0.3);
+            background: rgba(0,0,0,0.2);
+        }
+
+        .slide.active { opacity: 1; transform: scale(1); }
+
+        #slider-container h2 {
+            position: absolute;
+            bottom: 40px;
+            width: 100%;
+            text-align: center;
+            z-index: 1001;
+            text-shadow: 0 0 15px #ff00de, 0 0 5px #fff;
+            font-size: 1.5rem;
+            color: #fff;
+            pointer-events: none;
+        }
+
+        @media (max-width: 600px) {
+            .text-sequence { font-size: 2.5rem; }
+            #final-card h1 { font-size: 1.8rem; }
+            .profile-pic { width: 150px; height: 150px; }
+            .slide { height: 70%; } /* Sedikit lebih kecil di HP agar tidak mentok */
+        }
+
+        #music-hint {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://fellow-copper-qkmikjnlc1.edgeone.app/Banda%20Neira%20-%20Sampai%20Jadi%20Debu%20(Lirik%20Lagu)%20(1).mp3" type="audio/mpeg">
+</audio>
+
+<div id="music-hint">Sentuh layar untuk keajaiban penuh... ✨</div>
+
+<canvas id="matrix"></canvas>
+
+<div id="bubble-container" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5;"></div>
+
+<div id="main-stage">
+    <p id="text-happy" class="text-sequence">HAPPY</p>
+    <p id="text-birthday" class="text-sequence">BIRTHDAY</p>
+    <p id="text-to" class="text-sequence">TO</p>
+    <p id="text-LulukAlfikah" class="text-sequence">Luluk Alfikah</p>
+    <p id="text-heart" class="text-sequence">🤍</p>
+
+    <div id="final-card" onclick="startPhotoSlider()">
+        <img src="https://cdn.phototourl.com/free/2026-03-31-5f3d644b-2dbc-44d6-9652-cae90bcc93c4.jpg" alt="LulukAlfikah" class="profile-pic">
+        <h1>Happyyy Birthdayyy Istrikyuuu Sayangggg <span class="neon-heart">❤️</span></h1>
+        <p>As long as you’re smiling, I’m happy. Stay happy, my love.
+            On your birthday, I just want you to know that your presence is the most beautiful gift in my life.
+            I hope all your dreams slowly come true, and I can always be by your side through every step you take.
+            Happy birthday, my love. I love you, today and always.</p>
+        <p style="font-size: 0.8rem; margin-top: 20px; color: #ff00de;">(Klik kartu ini untuk melihat kenangan kita ✨)</p>
+    </div>
+</div>
+
+<div id="slider-container" onclick="nextSlide()">
+    <div class="floating-hearts">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    
+    <div class="hint" style="position: absolute; top: 20px; color: rgba(255,255,255,0.4);">Klik layar untuk foto selanjutnya!!!</div>
+    
+    <img src="https://cdn.phototourl.com/free/2026-03-31-3229bfcd-a125-4f2c-8059-5ec71399141d.jpg" class="slide active">
+    <img src="https://cdn.phototourl.com/free/2026-03-31-f1424227-3a49-4b7c-a22e-3bff5bf48a28.jpg" class="slide">
+    <img src="https://cdn.phototourl.com/free/2026-03-31-4f5fcd52-8c34-4674-ac50-78f218e60574.jpg" class="slide">
+    <img src="https://cdn.phototourl.com/free/2026-03-31-8dfe13f4-fdce-4990-99b0-2c4e394f49b9.jpg" class="slide">
+    <img src="https://cdn.phototourl.com/free/2026-03-31-df748227-e338-4b2e-bbea-4e7215c91d36.jpg" class="slide">
+    <img src="https://cdn.phototourl.com/free/2026-03-31-1ce607c2-3853-48b3-a651-09581da64a4d.jpg" class="slide">
+    <img src="https://cdn.phototourl.com/free/2026-03-31-f5c15225-4cce-4339-8ac0-b38786d36e11.jpg" class="slide">
+    
+    <h2>I Love You Forever, Ayangggggg! 🤍</h2>
+</div>
+
+<script>
+    // --- KONFIGURASI FOTO GELEMBUNG ---
+    // Ganti teks di dalam tanda kutip di bawah ini dengan link foto yang Anda inginkan.
+    const FOTO_GELEMBUNG = "https://cdn.phototourl.com/free/2026-03-31-4704d58e-8f1a-4d7e-a479-ab56c704b593.jpg";
+    // ----------------------------------
+
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+    const music = document.getElementById('bgMusic');
+
+    function resizeCanvas() { canvas.height = window.innerHeight; canvas.width = window.innerWidth; }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    const charArray = characters.split("");
+    const fontSize = 16;
+    let columns = canvas.width / fontSize;
+    let drops = [];
+
+    function initDrops() {
+        columns = canvas.width / fontSize;
+        drops = [];
+        for (let x = 0; x < columns; x++) { drops[x] = 1; }
+    }
+    initDrops();
+
+    function drawMatrix() {
+        ctx.fillStyle = "rgba(5, 0, 5, 0.05)"; 
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.font = "bold " + fontSize + "px 'Courier New', monospace";
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "#ff00de";
+        for (let i = 0; i < drops.length; i++) {
+            const text = charArray[Math.floor(Math.random() * charArray.length)];
+            ctx.fillStyle = (drops[i] === 1) ? "#fff" : "#ff00de";
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.98) drops[i] = 0;
+            drops[i]++;
+        }
+        ctx.shadowBlur = 0;
+    }
+    setInterval(drawMatrix, 35);
+
+    const bubbleContainer = document.getElementById('bubble-container');
+    const photoUrl = FOTO_GELEMBUNG; // Menggunakan variabel konfigurasi di atas
+    const bubbles = [];
+    function createBubbles() {
+        for (let i = 0; i < 8; i++) {
+            const size = Math.random() * 60 + 60;
+            const b = document.createElement('div');
+            b.className = 'bubble';
+            b.style.width = size + 'px'; b.style.height = size + 'px';
+            b.innerHTML = `<img src="${photoUrl}">`;
+            bubbleContainer.appendChild(b);
+            bubbles.push({ el: b, x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 2, size: size });
+        }
+    }
+    function animateBubbles() {
+        bubbles.forEach(b => {
+            b.x += b.vx; b.y += b.vy;
+            if (b.x <= 0 || b.x + b.size >= window.innerWidth) b.vx *= -1;
+            if (b.y <= 0 || b.y + b.size >= window.innerHeight) b.vy *= -1;
+            b.el.style.transform = `translate(${b.x}px, ${b.y}px)`;
+        });
+        requestAnimationFrame(animateBubbles);
+    }
+
+    const sequenceElements = [
+        document.getElementById('text-happy'),
+        document.getElementById('text-birthday'),
+        document.getElementById('text-to'),
+        document.getElementById('text-LulukAlfikah'),
+        document.getElementById('text-heart')
+    ];
+    const finalCard = document.getElementById('final-card');
+    const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+    async function runSequence() {
+        document.getElementById('music-hint').style.opacity = '0';
+        music.play().catch(e => console.log("Autoplay dicegah"));
+        createBubbles();
+        animateBubbles();
+        await wait(500);
+        for (let i = 0; i < sequenceElements.length; i++) {
+            const currentEl = sequenceElements[i];
+            currentEl.classList.add('show');
+            await wait(1200);
+            if (i < sequenceElements.length - 1) {
+                currentEl.classList.remove('show');
+                await wait(600); 
+            }
+        }
+        showFinalCard();
+    }
+
+    function showFinalCard() {
+        sequenceElements[sequenceElements.length - 1].classList.remove('show');
+        setTimeout(() => {
+            sequenceElements[sequenceElements.length - 1].style.display = 'none';
+            finalCard.style.display = 'block';
+            setTimeout(() => finalCard.classList.add('show'), 50);
+        }, 600);
+    }
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function startPhotoSlider() {
+        document.getElementById('main-stage').style.display = 'none';
+        document.getElementById('matrix').style.display = 'none';
+        document.getElementById('bubble-container').style.display = 'none';
+        
+        const slider = document.getElementById('slider-container');
+        slider.style.display = 'flex';
+    }
+
+    function nextSlide() {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+    }
+
+    let started = false;
+    function startEverything() {
+        if (started) return;
+        started = true;
+        runSequence();
+    }
+    window.addEventListener('click', (e) => {
+        if (!started) startEverything();
+    });
+    window.addEventListener('touchstart', (e) => {
+        if (!started) startEverything();
+    });
+</script>
+
+</body>
+</html>
